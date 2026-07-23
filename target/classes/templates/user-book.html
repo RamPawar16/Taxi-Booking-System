@@ -1,0 +1,283 @@
+<!-- <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Book Ride</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #f9b233, #f39c12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            background: #1c1c1c;
+            width: 420px;
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+            color: white;
+        }
+
+        h2 {
+            text-align: center;
+            color: #f9b233;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-size: 14px;
+            color: #ddd;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            margin: 6px 0 16px;
+            border-radius: 7px;
+            border: none;
+            font-size: 14px;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #f9b233;
+            color: #1c1c1c;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #e6a300;
+        }
+
+        .success {
+            background: #2ecc71;
+            color: #1c1c1c;
+            padding: 10px;
+            border-radius: 7px;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .links a {
+            color: #f9b233;
+            text-decoration: none;
+            font-weight: bold;
+            display: block;
+            margin-top: 8px;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h2>🚕 Book Ride</h2>
+
+    Success message
+    <div class="success" th:if="${success}">
+        Ride booked successfully!
+    </div>
+
+    <form action="/user/book" method="post">
+
+        Hidden user details (DO NOT REMOVE)
+        <input type="hidden" name="userMobile" th:value="${user.mobile}">
+        <input type="hidden" name="userName" th:value="${user.name}">
+        <input type="hidden" name="mobile" th:value="${user.mobile}">
+
+        <label>From Location</label>
+        <input name="fromLocation" placeholder="Enter pickup location" required>
+
+        <label>To Location</label>
+        <input name="toLocation" placeholder="Enter drop location" required>
+
+        <label>Distance (KM)</label>
+        <input type="number" step="0.1" name="distanceKm"
+               placeholder="Enter distance in km" required>
+
+        <button type="submit">Book Ride</button>
+    </form>
+
+    <div class="links">
+        <a th:href="@{'/user/history?mobile=' + ${user.mobile}}">
+            📜 View Ride History
+        </a>
+
+        <a th:href="@{'/user/profile?mobile=' + ${user.mobile}}">
+            👤 Back to Profile
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>
+ -->
+ <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Book Ride</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1a002a, #2d004d, #3f0071);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            width: 420px;
+            padding: 28px;
+            border-radius: 16px;
+            backdrop-filter: blur(15px);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.35);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        h2 {
+            text-align: center;
+            color: #ff4dff;
+            margin-bottom: 20px;
+            text-shadow: 0 0 12px rgba(255,77,255,0.9);
+        }
+
+        label {
+            font-size: 14px;
+            color: #ddd;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 6px 0 16px;
+            border-radius: 8px;
+            border: none;
+            outline: none;
+            background: rgba(0,0,0,0.55);
+            color: #fff;
+            font-size: 14px;
+        }
+
+        input::placeholder {
+            color: #bbb;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            background: linear-gradient(135deg, #ff4dff, #b300ff);
+            color: #000;
+            box-shadow: 0 0 18px rgba(255,77,255,0.9);
+        }
+
+        button:hover {
+            box-shadow: 0 0 30px rgba(255,77,255,1);
+        }
+
+        .success {
+            background: rgba(180, 0, 255, 0.9);
+            color: #fff;
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .links a {
+            color: #ff4dff;
+            text-decoration: none;
+            font-weight: bold;
+            display: block;
+            margin-top: 8px;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h2>🚕 Book Ride</h2>
+
+    <div class="success" th:if="${success}">
+        Ride booked successfully!
+    </div>
+
+    <form action="/user/book" method="post">
+
+        <!-- Hidden user details (DO NOT REMOVE) -->
+        <input type="hidden" name="userMobile" th:value="${user.mobile}">
+        <input type="hidden" name="userName" th:value="${user.name}">
+        <input type="hidden" name="mobile" th:value="${user.mobile}">
+
+        <label>From Location</label>
+        <input name="fromLocation" placeholder="Enter pickup location" required>
+
+        <label>To Location</label>
+        <input name="toLocation" placeholder="Enter drop location" required>
+
+        <label>Distance (KM)</label>
+        <input type="number" step="0.1" name="distanceKm"
+               placeholder="Enter distance in km" required>
+
+        <button type="submit">Book Ride</button>
+    </form>
+
+    <div class="links">
+        <a th:href="@{'/user/history?mobile=' + ${user.mobile}}">
+            📜 View Ride History
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>
+ 

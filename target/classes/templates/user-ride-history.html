@@ -1,0 +1,156 @@
+<!-- <style>
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+        font-size: 14px;
+    }
+
+    th {
+        background: #f9b233;
+        color: #1c1c1c;
+        padding: 10px;
+        text-align: center;
+    }
+
+    td {
+        background: #2b2b2b;
+        color: white;
+        padding: 10px;
+        text-align: center;
+        border-bottom: 1px solid #444;
+    }
+
+    tr:hover td {
+        background: #333;
+    }
+
+    .pending {
+        color: #f1c40f;
+        font-weight: bold;
+    }
+
+    .completed {
+        color: #2ecc71;
+        font-weight: bold;
+    }
+
+    .booked {
+        color: #3498db;
+        font-weight: bold;
+    }
+</style>
+
+<table>
+    <tr>
+        <th>From</th>
+        <th>To</th>
+        <th>Driver Name</th>
+        <th>Driver Mobile</th>
+        <th>Car Number</th>
+        <th>Fare (₹)</th>
+        <th>Status</th>
+    </tr>
+
+    <tr th:each="r : ${rides}">
+        <td th:text="${r.fromLocation}"></td>
+        <td th:text="${r.toLocation}"></td>
+
+        <td th:text="${r.driverName != null ? r.driverName : 'Pending'}"></td>
+
+        <td th:text="${r.driverMobile != null ? r.driverMobile : '—'}"></td>
+
+        <td th:text="${r.carNumber != null ? r.carNumber : '—'}"></td>
+
+        <td>
+            ₹ <span th:text="${r.totalFare}"></span>
+        </td>
+
+        <td>
+            <span th:if="${r.status == 'BOOKED'}" class="booked">BOOKED</span>
+            <span th:if="${r.status == 'ACCEPTED'}" class="pending">ON THE WAY</span>
+            <span th:if="${r.status == 'COMPLETED'}" class="completed">COMPLETED</span>
+        </td>
+    </tr>
+</table>
+ -->
+ <style>
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+        font-size: 14px;
+    }
+
+    th {
+        background: linear-gradient(135deg, #ff4dff, #b300ff);
+        color: #000;
+        padding: 10px;
+        text-align: center;
+        box-shadow: 0 0 10px rgba(255,77,255,0.8);
+    }
+
+    td {
+        background: rgba(30, 0, 50, 0.85);
+        color: #fff;
+        padding: 10px;
+        text-align: center;
+        border-bottom: 1px solid rgba(255, 77, 255, 0.25);
+    }
+
+    tr:hover td {
+        background: rgba(60, 0, 90, 0.9);
+    }
+
+    .pending {
+        color: #ffcc00;
+        font-weight: bold;
+        text-shadow: 0 0 6px rgba(255,204,0,0.8);
+    }
+
+    .completed {
+        color: #2effa5;
+        font-weight: bold;
+        text-shadow: 0 0 6px rgba(46,255,165,0.8);
+    }
+
+    .booked {
+        color: #ff4dff;
+        font-weight: bold;
+        text-shadow: 0 0 6px rgba(255,77,255,0.9);
+    }
+</style>
+
+<table>
+    <tr>
+        <th>From</th>
+        <th>To</th>
+        <th>Driver Name</th>
+        <th>Driver Mobile</th>
+        <th>Car Number</th>
+        <th>Fare (₹)</th>
+        <th>Status</th>
+    </tr>
+
+    <tr th:each="r : ${rides}">
+        <td th:text="${r.fromLocation}"></td>
+        <td th:text="${r.toLocation}"></td>
+
+        <td th:text="${r.driverName != null ? r.driverName : 'Pending'}"></td>
+
+        <td th:text="${r.driverMobile != null ? r.driverMobile : '—'}"></td>
+
+        <td th:text="${r.carNumber != null ? r.carNumber : '—'}"></td>
+
+        <td>
+            ₹ <span th:text="${r.totalFare}"></span>
+        </td>
+
+        <td>
+            <span th:if="${r.status == 'BOOKED'}" class="booked">BOOKED</span>
+            <span th:if="${r.status == 'ACCEPTED'}" class="pending">ON THE WAY</span>
+            <span th:if="${r.status == 'COMPLETED'}" class="completed">COMPLETED</span>
+        </td>
+    </tr>
+</table>
+ 

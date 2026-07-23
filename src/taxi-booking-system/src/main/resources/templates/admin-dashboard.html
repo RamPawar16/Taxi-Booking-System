@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Admin Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #f9b233, #f39c12);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            background: #1c1c1c;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+            color: white;
+        }
+
+        h2 {
+            text-align: center;
+            color: #f9b233;
+            margin-bottom: 25px;
+            letter-spacing: 1px;
+        }
+
+        h3 {
+            color: #f9b233;
+            margin: 25px 0 12px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        th {
+            background: #f9b233;
+            color: #1c1c1c;
+            padding: 12px;
+        }
+
+        td {
+            background: #2b2b2b;
+            padding: 10px;
+            text-align: center;
+            border-bottom: 1px solid #444;
+        }
+
+        tr:hover td {
+            background: #333;
+        }
+
+        .section {
+            margin-top: 20px;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 15px;
+            color: #bbb;
+        }
+
+        hr {
+            margin: 30px 0;
+            border: none;
+            border-top: 1px solid #444;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>🛠️ Admin Dashboard</h2>
+
+    <!-- Ride Bookings Section -->
+    <div class="section">
+        <h3>📋 All Ride Bookings</h3>
+
+        <table>
+            <tr>
+                <th>User Name</th>
+                <th>Mobile</th>
+                <th>From</th>
+                <th>To</th>
+                <th>Driver</th>
+                <th>Car</th>
+                <th>Status</th>
+            </tr>
+
+            <tr th:each="r : ${rides}">
+                <td th:text="${r.userName}"></td>
+                <td th:text="${r.userMobile}"></td>
+                <td th:text="${r.fromLocation}"></td>
+                <td th:text="${r.toLocation}"></td>
+                <td th:text="${r.driverName}"></td>
+                <td th:text="${r.carNumber}"></td>
+                <td th:text="${r.status}"></td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(rides)}">
+                <td colspan="7" class="empty">
+                    No ride bookings found
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <hr>
+
+    <!-- Driver Section -->
+    <div class="section">
+        <h3>🚗 Registered Drivers</h3>
+
+        <table>
+            <tr>
+                <th>Driver Name</th>
+                <th>Car Number</th>
+                <th>Car Type</th>
+            </tr>
+
+            <tr th:each="d : ${drivers}">
+                <td th:text="${d.driverName}"></td>
+                <td th:text="${d.carNumber}"></td>
+                <td th:text="${d.carType}"></td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(drivers)}">
+                <td colspan="3" class="empty">
+                    No drivers registered
+                </td>
+            </tr>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>

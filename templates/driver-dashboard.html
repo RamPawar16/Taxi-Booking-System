@@ -1,0 +1,356 @@
+<!-- <style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #f9b233, #f39c12);
+    }
+
+    .dashboard {
+        max-width: 1300px;
+        margin: 40px auto;
+        background: #1c1c1c;
+        padding: 25px;
+        border-radius: 14px;
+        color: white;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+
+    h2 {
+        text-align: center;
+        color: #f9b233;
+        margin-bottom: 20px;
+    }
+
+    /* Driver Info */
+    .info {
+        background: #2b2b2b;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 25px;
+        text-align: center;
+        font-size: 15px;
+    }
+
+    .info p {
+        margin: 6px 0;
+        color: #ddd;
+    }
+
+    .info span {
+        color: #f9b233;
+        font-weight: bold;
+    }
+
+    /* Table */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        font-size: 14px;
+    }
+
+    th {
+        background: #f9b233;
+        color: #1c1c1c;
+        padding: 11px;
+        text-align: center;
+    }
+
+    td {
+        background: #2b2b2b;
+        color: #ffffff;
+        padding: 10px;
+        text-align: center;
+        border-bottom: 1px solid #444;
+    }
+
+    tr:hover td {
+        background: #333;
+    }
+
+    /* Status Colors */
+    .booked {
+        color: #f1c40f;
+        font-weight: bold;
+    }
+
+    .accepted {
+        color: #3498db;
+        font-weight: bold;
+    }
+
+    .completed {
+        color: #2ecc71;
+        font-weight: bold;
+    }
+
+    /* Buttons */
+    .btn {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 13px;
+        margin: 2px;
+    }
+
+    .accept {
+        background: #2ecc71;
+        color: #1c1c1c;
+    }
+
+    .complete {
+        background: #3498db;
+        color: #ffffff;
+    }
+</style>
+
+<div class="dashboard">
+
+    <h2>🚖 Driver Dashboard</h2>
+
+    Driver Info
+    <div class="info">
+        <p><b>Driver Name:</b> <span th:text="${driver.driverName}"></span></p>
+        <p><b>Mobile:</b> <span th:text="${driver.mobile}"></span></p>
+        <p><b>Car Number:</b> <span th:text="${driver.carNumber}"></span></p>
+    </div>
+
+    Ride Table
+    <table>
+        <tr>
+            <th>User Name</th>
+            <th>User Mobile</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Fare (₹)</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        <tr th:each="r : ${rides}">
+            <td th:text="${r.userName}"></td>
+            <td th:text="${r.userMobile}"></td>
+            <td th:text="${r.fromLocation}"></td>
+            <td th:text="${r.toLocation}"></td>
+            <td>₹ <span th:text="${r.totalFare}"></span></td>
+
+            <td>
+                <span th:if="${r.status == 'BOOKED'}" class="booked">BOOKED</span>
+                <span th:if="${r.status == 'ACCEPTED'}" class="accepted">ACCEPTED</span>
+                <span th:if="${r.status == 'COMPLETED'}" class="completed">COMPLETED</span>
+            </td>
+
+            <td>
+                ACCEPT
+                <a class="btn accept"
+                   th:if="${r.status == 'BOOKED'}"
+                   th:href="@{'/driver/accept/' + ${r.id} + '/' + ${driver.id}}">
+                    Accept
+                </a>
+
+                COMPLETE
+                <a class="btn complete"
+                   th:if="${r.status == 'ACCEPTED'
+                       and r.driverMobile == driver.mobile}"
+                   th:href="@{'/driver/complete/' + ${r.id} + '/' + ${driver.id}}">
+                    Complete
+                </a>
+
+                DONE
+                <span class="completed" th:if="${r.status == 'COMPLETED'}">
+                    ✔ Done
+                </span>
+            </td>
+        </tr>
+    </table>
+
+</div>
+ -->
+ <style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #1a002a, #2d004d, #3f0071);
+    }
+
+    .dashboard {
+        max-width: 1300px;
+        margin: 40px auto;
+        padding: 25px;
+        border-radius: 16px;
+        backdrop-filter: blur(15px);
+        background: rgba(255, 255, 255, 0.08);
+        color: white;
+        box-shadow: 0 0 30px rgba(255, 0, 255, 0.35);
+        border: 1px solid rgba(255,255,255,0.15);
+    }
+
+    h2 {
+        text-align: center;
+        color: #ff4dff;
+        margin-bottom: 20px;
+        text-shadow: 0 0 12px rgba(255,77,255,0.9);
+    }
+
+    /* Driver Info */
+    .info {
+        background: rgba(30, 0, 50, 0.85);
+        padding: 15px;
+        border-radius: 12px;
+        margin-bottom: 25px;
+        text-align: center;
+        font-size: 15px;
+        border: 1px solid rgba(255,77,255,0.25);
+    }
+
+    .info p {
+        margin: 6px 0;
+        color: #ddd;
+    }
+
+    .info span {
+        color: #ff4dff;
+        font-weight: bold;
+    }
+
+    /* Table */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+        font-size: 14px;
+    }
+
+    th {
+        background: linear-gradient(135deg, #ff4dff, #b300ff);
+        color: #000;
+        padding: 11px;
+        text-align: center;
+        box-shadow: 0 0 10px rgba(255,77,255,0.8);
+    }
+
+    td {
+        background: rgba(30, 0, 50, 0.85);
+        color: #ffffff;
+        padding: 10px;
+        text-align: center;
+        border-bottom: 1px solid rgba(255,77,255,0.25);
+    }
+
+    tr:hover td {
+        background: rgba(60, 0, 90, 0.9);
+    }
+
+    /* Status Colors */
+    .booked {
+        color: #ffcc00;
+        font-weight: bold;
+        text-shadow: 0 0 6px rgba(255,204,0,0.8);
+    }
+
+    .accepted {
+        color: #00c3ff;
+        font-weight: bold;
+        text-shadow: 0 0 6px rgba(0,195,255,0.8);
+    }
+
+    .completed {
+        color: #2effa5;
+        font-weight: bold;
+        text-shadow: 0 0 6px rgba(46,255,165,0.8);
+    }
+
+    /* Buttons */
+    .btn {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+        font-size: 13px;
+        margin: 2px;
+        transition: 0.3s;
+    }
+
+    .accept {
+        background: linear-gradient(135deg, #2effa5, #00c97f);
+        color: #000;
+        box-shadow: 0 0 10px rgba(46,255,165,0.8);
+    }
+
+    .accept:hover {
+        box-shadow: 0 0 18px rgba(46,255,165,1);
+    }
+
+    .complete {
+        background: linear-gradient(135deg, #00c3ff, #0066ff);
+        color: #fff;
+        box-shadow: 0 0 10px rgba(0,195,255,0.8);
+    }
+
+    .complete:hover {
+        box-shadow: 0 0 18px rgba(0,195,255,1);
+    }
+</style>
+
+<div class="dashboard">
+
+    <h2>🚖 Driver Dashboard</h2>
+
+    <!-- Driver Info -->
+    <div class="info">
+        <p><b>Driver Name:</b> <span th:text="${driver.driverName}"></span></p>
+        <p><b>Mobile:</b> <span th:text="${driver.mobile}"></span></p>
+        <p><b>Car Number:</b> <span th:text="${driver.carNumber}"></span></p>
+    </div>
+
+    <!-- Ride Table -->
+    <table>
+        <tr>
+            <th>User Name</th>
+            <th>User Mobile</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Fare (₹)</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        <tr th:each="r : ${rides}">
+            <td th:text="${r.userName}"></td>
+            <td th:text="${r.userMobile}"></td>
+            <td th:text="${r.fromLocation}"></td>
+            <td th:text="${r.toLocation}"></td>
+            <td>₹ <span th:text="${r.totalFare}"></span></td>
+
+            <td>
+                <span th:if="${r.status == 'BOOKED'}" class="booked">BOOKED</span>
+                <span th:if="${r.status == 'ACCEPTED'}" class="accepted">ACCEPTED</span>
+                <span th:if="${r.status == 'COMPLETED'}" class="completed">COMPLETED</span>
+            </td>
+
+            <td>
+                <a class="btn accept"
+                   th:if="${r.status == 'BOOKED'}"
+                   th:href="@{'/driver/accept/' + ${r.id} + '/' + ${driver.id}}">
+                    Accept
+                </a>
+
+                <a class="btn complete"
+                   th:if="${r.status == 'ACCEPTED'
+                       and r.driverMobile == driver.mobile}"
+                   th:href="@{'/driver/complete/' + ${r.id} + '/' + ${driver.id}}">
+                    Complete
+                </a>
+
+                <span class="completed" th:if="${r.status == 'COMPLETED'}">
+                    ✔ Done
+                </span>
+            </td>
+        </tr>
+    </table>
+
+</div>
+ 

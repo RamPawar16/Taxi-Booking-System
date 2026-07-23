@@ -1,0 +1,198 @@
+<!-- <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>User Profile</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #f9b233, #f39c12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            background: #1c1c1c;
+            width: 360px;
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+            color: white;
+            text-align: center;
+        }
+
+        h2 {
+            color: #f9b233;
+            margin-bottom: 20px;
+        }
+
+        .info {
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .info span {
+            color: #f9b233;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: block;
+            margin: 12px 0;
+            padding: 12px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            background: #f9b233;
+            color: #1c1c1c;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #e6a300;
+        }
+
+        .secondary {
+            background: transparent;
+            color: #f9b233;
+            border: 1px solid #f9b233;
+        }
+
+        .secondary:hover {
+            background: #f9b233;
+            color: #1c1c1c;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h2>👤 User Profile</h2>
+
+    <div class="info">
+        <p><b>Name:</b> <span th:text="${user.name}"></span></p>
+        <p><b>Mobile:</b> <span th:text="${user.mobile}"></span></p>
+    </div>
+
+    <a class="btn"
+       th:href="@{'/user/book?mobile=' + ${user.mobile}}">
+        🚕 Book Ride
+    </a>
+
+    <a class="btn secondary"
+       th:href="@{'/user/history?mobile=' + ${user.mobile}}">
+        📜 Ride History
+    </a>
+
+</div>
+
+</body>
+</html>
+ -->
+ <!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>User Profile</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1a002a, #2d004d, #3f0071);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            width: 360px;
+            padding: 28px;
+            border-radius: 16px;
+            backdrop-filter: blur(15px);
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 30px rgba(255, 0, 255, 0.35);
+            color: #fff;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        h2 {
+            color: #ff4dff;
+            margin-bottom: 20px;
+            text-shadow: 0 0 12px rgba(255,77,255,0.9);
+        }
+
+        .info {
+            margin-bottom: 22px;
+            font-size: 15px;
+        }
+
+        .info span {
+            color: #ff4dff;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: block;
+            margin: 12px 0;
+            padding: 13px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            background: linear-gradient(135deg, #ff4dff, #b300ff);
+            color: #000;
+            transition: 0.3s;
+            box-shadow: 0 0 18px rgba(255,77,255,0.9);
+        }
+
+        .btn:hover {
+            box-shadow: 0 0 30px rgba(255,77,255,1);
+        }
+
+        .secondary {
+            background: transparent;
+            color: #ff4dff;
+            border: 1px solid #ff4dff;
+            box-shadow: none;
+        }
+
+        .secondary:hover {
+            background: linear-gradient(135deg, #ff4dff, #b300ff);
+            color: #000;
+            box-shadow: 0 0 25px rgba(255,77,255,1);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h2>👤 User Profile</h2>
+
+    <div class="info">
+        <p><b>Name:</b> <span th:text="${user.name}"></span></p>
+        <p><b>Mobile:</b> <span th:text="${user.mobile}"></span></p>
+    </div>
+
+    <a class="btn"
+       th:href="@{'/user/book?mobile=' + ${user.mobile}}">
+        🚕 Book Ride
+    </a>
+
+    <a class="btn secondary"
+       th:href="@{'/user/history?mobile=' + ${user.mobile}}">
+        📜 Ride History
+    </a>
+
+</div>
+
+</body>
+</html>
+ 

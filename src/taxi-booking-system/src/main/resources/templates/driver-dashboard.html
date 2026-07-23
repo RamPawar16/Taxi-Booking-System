@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Driver Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial;
+            background: linear-gradient(135deg,#f9b233,#f39c12);
+        }
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            background: #1c1c1c;
+            padding: 25px;
+            border-radius: 14px;
+            color: white;
+        }
+        h2 {
+            text-align: center;
+            color: #f9b233;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th {
+            background: #f9b233;
+            color: #1c1c1c;
+            padding: 10px;
+        }
+        td {
+            background: #2b2b2b;
+            padding: 10px;
+            text-align: center;
+        }
+        .btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .accept { background: #2ecc71; color: #000; }
+        .complete { background: #3498db; color: #fff; }
+        .done { color: #2ecc71; font-weight: bold; }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🚖 Driver Dashboard</h2>
+
+<p>
+<b>Driver:</b> <span th:text="${driver.driverName}"></span> |
+<b>Car:</b> <span th:text="${driver.carNumber}"></span>
+</p>
+
+<table>
+<tr>
+    <th>User</th>
+    <th>From</th>
+    <th>To</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
+
+<tr th:each="r : ${rides}">
+    <td th:text="${r.userName}"></td>
+    <td th:text="${r.fromLocation}"></td>
+    <td th:text="${r.toLocation}"></td>
+    <td th:text="${r.status}"></td>
+
+    <td>
+        <!-- Accept -->
+        <a class="btn accept"
+           th:if="${r.status == 'BOOKED'}"
+           th:href="@{'/driver/accept/' + ${r.id} + '/' + ${driver.id}}">
+           Accept
+        </a>
+
+        <!-- Complete -->
+        <a class="btn complete"
+           th:if="${r.status == 'ACCEPTED'
+                   and r.driverName == driver.driverName}"
+           th:href="@{'/driver/complete/' + ${r.id} + '/' + ${driver.id}}">
+           Complete
+        </a>
+
+        <span class="done" th:if="${r.status == 'COMPLETED'}">
+            ✔ Completed
+        </span>
+    </td>
+</tr>
+</table>
+
+</div>
+
+</body>
+</html>

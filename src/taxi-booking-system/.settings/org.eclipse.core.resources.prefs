@@ -1,0 +1,11 @@
+eclipse.preferences.version=1
+encoding//src/main/resources=UTF-8
+encoding//src/main/resources/templates/admin-dashboard.html=UTF-8
+encoding//src/main/resources/templates/admin-login.html=UTF-8
+encoding//src/main/resources/templates/driver-dashboard.html=UTF-8
+encoding//src/main/resources/templates/driver-login.html=UTF-8
+encoding//src/main/resources/templates/driver-register.html=UTF-8
+encoding//src/main/resources/templates/user-book.html=UTF-8
+encoding//src/main/resources/templates/user-login.html=UTF-8
+encoding//src/main/resources/templates/user-register.html=UTF-8
+encoding/<project>=UTF-8

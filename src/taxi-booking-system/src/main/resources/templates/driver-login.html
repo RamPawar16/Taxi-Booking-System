@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Driver Login</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #f9b233, #f39c12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card {
+            background: #1c1c1c;
+            width: 360px;
+            padding: 28px;
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+            color: white;
+        }
+
+        .card h2 {
+            text-align: center;
+            margin-bottom: 22px;
+            color: #f9b233;
+            letter-spacing: 1px;
+        }
+
+        label {
+            font-size: 14px;
+            color: #ddd;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            margin: 6px 0 16px;
+            border-radius: 7px;
+            border: none;
+            font-size: 14px;
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #f9b233;
+            color: #1c1c1c;
+            border: none;
+            border-radius: 7px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #e6a300;
+        }
+
+        .success {
+            background: #2ecc71;
+            color: #1c1c1c;
+            padding: 10px;
+            border-radius: 7px;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .error {
+            background: #e74c3c;
+            color: #fff;
+            padding: 8px;
+            border-radius: 6px;
+            text-align: center;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .register-link {
+            text-align: center;
+            margin-top: 16px;
+            font-size: 14px;
+        }
+
+        .register-link a {
+            color: #f9b233;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .register-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h2>🚗 Driver Login</h2>
+
+    <!-- Success message -->
+    <div class="success" th:if="${success}">
+        ✅ Login successful!
+    </div>
+
+    <!-- Error message -->
+    <div class="error" th:if="${error}">
+        ❌ Invalid mobile or password
+    </div>
+
+    <form method="post">
+        <label>Mobile Number</label>
+        <input type="text" name="mobile" placeholder="Enter mobile number" required>
+
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter password" required>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <div class="register-link">
+        New driver?
+        <a href="/driver/register">Register here</a>
+    </div>
+
+</div>
+
+</body>
+</html>
